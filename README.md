@@ -119,7 +119,9 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+The **source code** is licensed under the MIT License - see [LICENSE](LICENSE).
+
+The MIT License does **not** cover the business content shipped with it: the Dilbeck & Sons name, the company logo, the photographs and images in `public/`, and the site copy (company, service and project descriptions, contact details, privacy policy and terms text). Those remain the property of their respective owners and may not be reused without permission. See [NOTICE](NOTICE).
 
 ---
 

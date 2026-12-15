@@ -1,0 +1,23 @@
+Dilbeck & Sons Construction website
+
+The source code in this repository is licensed under the MIT License (see LICENSE).
+
+The MIT License does NOT cover the following, which remain the property of their
+respective owners and are included here only so the site can be built and shown:
+
+  - the names "Dilbeck & Sons", "Dilbeck & Sons Construction" and any other business
+    name or trade name of the company;
+  - the company logo in all of its forms (for example public/D_logo.png,
+    public/D_logo.ico, public/logo.png, public/dilbeck-logo-1.pdf, the icon and
+    favicon files derived from it);
+  - photographs and other images of the company, its premises and its projects
+    (for example public/front-office.jpg, public/front-office-2.jpg,
+    public/front_dns.jpg, public/front_page.jpg and the files in public/gallery/);
+  - the written site content: company description, service descriptions, project
+    descriptions, contact details, and the privacy policy and terms of service text.
+
+You may not use any of the above without permission from its owner. In particular,
+do not reuse the business name, logo, photographs or copy to present another
+site or business as Dilbeck & Sons Construction.
+
+If you reuse the code, replace all of that content with your own.

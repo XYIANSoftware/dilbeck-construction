@@ -17,12 +17,12 @@
     "animejs": "^4.0.0",
     "autoprefixer": "^10.0.1",
     "eslint": "^9",
-    "eslint-config-next": "15.3.5",
-    "next": "15.3.5",
+    "eslint-config-next": "15.5.29",
+    "next": "15.5.29",
     "postcss": "^8",
-    "primereact": "^10.5.1",
-    "primeicons": "^6.0.1",
     "primeflex": "^3.3.1",
+    "primeicons": "^6.0.1",
+    "primereact": "^10.5.1",
     "react": "^18",
     "react-dom": "^18",
     "tailwindcss": "^3.3.0",
@@ -30,5 +30,10 @@
   },
   "devDependencies": {
     "@types/animejs": "^3.1.8"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "$postcss"
+    }
   }
 }

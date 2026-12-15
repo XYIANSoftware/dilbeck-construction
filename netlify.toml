@@ -5,10 +5,9 @@
 [build.environment]
   NODE_VERSION = "26"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# No catch-all redirect: this is a static export with one HTML file per route.
+# Netlify serves out/404.html (built from src/app/not-found.tsx) with status 404
+# for any path that has no file.
 
 [[headers]]
   for = "/*"

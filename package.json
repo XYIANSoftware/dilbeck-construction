@@ -3,6 +3,9 @@
   "version": "2.0.0",
   "description": "Professional construction company website for Dilbeck & Sons Construction",
   "private": true,
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,7 +14,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@types/node": "^20",
+    "@types/node": "^26.6.12",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "animejs": "^4.0.0",

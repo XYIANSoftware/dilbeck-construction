@@ -21,10 +21,10 @@ export function PageTransition() {
   if (!isTransitioning) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] pointer-events-none">
+    <div className="fixed inset-0 z-9999 pointer-events-none">
       {/* Top overlay */}
       <div
-        className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 via-blue-500 to-blue-600 transform origin-left"
+        className="absolute top-0 left-0 w-full h-1 bg-linear-to-r/srgb from-blue-600 via-blue-500 to-blue-600 transform origin-left"
         style={{
           animation: 'slideInFromLeft 0.3s ease-out forwards',
         }}
@@ -32,7 +32,7 @@ export function PageTransition() {
 
       {/* Bottom overlay */}
       <div
-        className="absolute bottom-0 right-0 w-full h-1 bg-gradient-to-r from-blue-600 via-blue-500 to-blue-600 transform origin-right"
+        className="absolute bottom-0 right-0 w-full h-1 bg-linear-to-r/srgb from-blue-600 via-blue-500 to-blue-600 transform origin-right"
         style={{
           animation: 'slideInFromRight 0.3s ease-out forwards',
         }}
@@ -40,7 +40,7 @@ export function PageTransition() {
 
       {/* Left overlay */}
       <div
-        className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-blue-600 via-blue-500 to-blue-600 transform origin-top"
+        className="absolute top-0 left-0 w-1 h-full bg-linear-to-b/srgb from-blue-600 via-blue-500 to-blue-600 transform origin-top"
         style={{
           animation: 'slideInFromTop 0.3s ease-out forwards',
         }}
@@ -48,7 +48,7 @@ export function PageTransition() {
 
       {/* Right overlay */}
       <div
-        className="absolute top-0 right-0 w-1 h-full bg-gradient-to-b from-blue-600 via-blue-500 to-blue-600 transform origin-bottom"
+        className="absolute top-0 right-0 w-1 h-full bg-linear-to-b/srgb from-blue-600 via-blue-500 to-blue-600 transform origin-bottom"
         style={{
           animation: 'slideInFromBottom 0.3s ease-out forwards',
         }}

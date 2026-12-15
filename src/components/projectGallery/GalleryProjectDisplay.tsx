@@ -74,12 +74,12 @@ export function GalleryProjectDisplay() {
           <Tag value={project.category} severity="info" />
         </div>
         {/* Subtle gloss overlay */}
-        <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-white/10 pointer-events-none"></div>
+        <div className="absolute inset-0 bg-linear-to-br/srgb from-transparent via-transparent to-white/10 pointer-events-none"></div>
       </div>
 
       <div className="flex flex-col h-auto py-4">
         <h3 className="text-xl font-bold text-blue-900 mb-3">{project.projectName}</h3>
-        <p className="text-gray-600 text-sm flex-grow line-clamp-3 mb-4">{project.details}</p>
+        <p className="text-gray-600 text-sm grow line-clamp-3 mb-4">{project.details}</p>
 
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2 text-sm text-gray-500">

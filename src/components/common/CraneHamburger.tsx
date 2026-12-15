@@ -105,7 +105,7 @@ const CraneHamburger = () => {
       >
         <div className="flex flex-col h-full">
           {/* Header Section */}
-          <div className="flex-shrink-0 p-6 border-b border-blue-200 text-center">
+          <div className="shrink-0 p-6 border-b border-blue-200 text-center">
             <h2 className="text-2xl font-bold text-blue-900 mb-1">{companyInfo.name}</h2>
             <p className="text-base text-blue-600">General Contractors</p>
           </div>
@@ -118,7 +118,7 @@ const CraneHamburger = () => {
                   <Button
                     key={item.href}
                     label={item.label}
-                    className={`sidebar-btn w-full h-14 justify-center text-center p-button-text p-button-lg px-6 py-4 text-lg font-medium transition-all duration-300 rounded-xl border shadow-sm hover:shadow-md ${
+                    className={`sidebar-btn w-full h-14 justify-center text-center p-button-text p-button-lg px-6 py-4 text-lg font-medium transition-all duration-300 rounded-xl border shadow-xs hover:shadow-md ${
                       isActive ? 'p-button-info custom-active-menu-btn' : ''
                     }`}
                     severity={isActive ? 'info' : 'secondary'}
@@ -129,7 +129,7 @@ const CraneHamburger = () => {
             </nav>
           </div>
           {/* Footer Section - Contact Info */}
-          <div className="flex-shrink-0 p-6 border-t border-blue-200 bg-gradient-to-t from-blue-50/50 to-transparent">
+          <div className="shrink-0 p-6 border-t border-blue-200 bg-linear-to-t/srgb from-blue-50/50 to-transparent">
             <div className="text-sm text-blue-700 mb-3 font-semibold">Contact Information</div>
             <div
               className="text-sm text-blue-600 mb-2 cursor-pointer hover:text-blue-800 transition-colors p-2 rounded-lg hover:bg-blue-50 flex items-center gap-2"

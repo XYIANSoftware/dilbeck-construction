@@ -12,7 +12,7 @@ export function Button(props: ButtonProps) {
   return (
     <PrimeButton
       {...props}
-      className={`px-4 py-2 font-semibold rounded shadow-md transition-all duration-200 hover:scale-105 ${
+      className={`px-4 py-2 font-semibold rounded-sm shadow-md transition-all duration-200 hover:scale-105 ${
         props.className || ""
       }`}
     />

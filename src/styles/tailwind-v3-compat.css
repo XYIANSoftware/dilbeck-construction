@@ -1,0 +1,65 @@
+/*
+  Tailwind 3 defaults that changed in Tailwind 4, kept so the site looks the same.
+  Loaded after preflight and before the utilities (see globals.css).
+*/
+
+/* v4 default border color is currentcolor; v3 used gray-200. */
+*,
+::after,
+::before,
+::backdrop,
+::file-selector-button {
+  border-color: var(--color-gray-200, currentcolor);
+}
+
+/*
+  v4 preflight resets margin and padding on every element (`* { margin: 0; padding: 0 }`).
+  PrimeReact 10 ships its styles inside `@layer primereact`, which any unlayered rule
+  beats, so that reset strips the padding from cards, tags, the sidebar and dialogs.
+  v3 preflight only reset the elements listed below. Undo the universal reset and
+  re-apply the v3 one.
+*/
+*,
+::after,
+::before,
+::backdrop,
+::file-selector-button {
+  margin: revert-layer;
+  padding: revert-layer;
+}
+
+:where(body, blockquote, dl, dd, h1, h2, h3, h4, h5, h6, hr, figure, p, pre) {
+  margin: 0;
+}
+
+:where(fieldset) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(legend, dialog) {
+  padding: 0;
+}
+
+:where(ol, ul, menu) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(button, input, optgroup, select, textarea) {
+  margin: 0;
+  padding: 0;
+}
+
+/*
+  v4 preflight also zeroes border-radius on form controls, which (for the same layer
+  reason) squares off PrimeReact's round close buttons. v3 preflight did not.
+*/
+button,
+input,
+select,
+optgroup,
+textarea,
+::file-selector-button {
+  border-radius: revert-layer;
+}

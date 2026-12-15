@@ -8,9 +8,9 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 py-12 px-4">
+    <div className="min-h-screen bg-linear-to-br/srgb from-blue-50 to-blue-100 py-12 px-4">
       <div className="max-w-4xl mx-auto">
-        <div className="bg-white/80 backdrop-blur-sm rounded-xl shadow-xl p-8">
+        <div className="bg-white/80 backdrop-blur-xs rounded-xl shadow-xl p-8">
           <h1 className="text-3xl font-bold text-blue-900 mb-6">Privacy Policy</h1>
           <p className="text-gray-600 mb-6">Last updated: December 19, 2024</p>
 

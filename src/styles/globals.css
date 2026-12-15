@@ -1,6 +1,134 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/*
+  Tailwind CSS v4, imported WITHOUT cascade layers on purpose.
+
+  `@import 'tailwindcss'` puts preflight in `@layer base` and the utilities in
+  `@layer utilities`. This site also loads PrimeReact and PrimeFlex. Their structural
+  CSS and all of PrimeFlex are unlayered, and unlayered CSS always beats layered CSS,
+  so layered Tailwind utilities would lose to them regardless of specificity; the
+  PrimeReact theme sits in `@layer primereact` and would then be ordered against
+  Tailwind's layers instead of by specificity. With Tailwind 3 none of Tailwind's
+  output was layered. Importing the three parts without `layer(...)` keeps that flat
+  cascade (specificity first, then source order), which is what the design relies on.
+*/
+@import 'tailwindcss/theme.css';
+@import 'tailwindcss/preflight.css';
+@import './tailwind-v3-compat.css';
+@import 'tailwindcss/utilities.css';
+
+@theme {
+  --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
+  --background-image-gradient-conic: conic-gradient(
+    from 180deg at 50% 50%,
+    var(--tw-gradient-stops)
+  );
+
+  /*
+    Tailwind 3 values for the color families this site uses. Tailwind 4 redefined the
+    default palette in oklch with slightly different colors; these keep the old ones.
+  */
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-blue-800: #1e40af;
+  --color-blue-900: #1e3a8a;
+  --color-blue-950: #172554;
+
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+  --color-amber-900: #78350f;
+  --color-amber-950: #451a03;
+
+  /*
+    Tailwind 3 line heights, as fixed rem values. Tailwind 4 stores them as ratios of the
+    Tailwind font size, which gives a different result wherever PrimeFlex's own
+    `text-*` class (same name, different size, !important) sets the font size.
+  */
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+}
+
+/*
+  Tailwind 3 behaviour for `space-x-*` / `space-y-*`.
+
+  Tailwind 4 puts the gap on the bottom/right of every child but the last, at zero
+  specificity. Tailwind 3 put it on the top/left of every child but the first, at normal
+  specificity, and several blocks here depend on that rule beating other margins
+  (PrimeFlex's `.grid` has a negative top margin, for example).
+
+  These two utilities add the Tailwind 3 rule for any value on the spacing scale or an
+  arbitrary length, and Tailwind generates their variants (`md:space-y-0`, ...) in the
+  right order. Tailwind 4 still emits its own rule for the same class; setting
+  `--tw-space-*-reverse` to a non-number makes that rule's `calc()` invalid, so it
+  computes to no margin and only the rule below applies.
+
+  Not covered (they keep plain Tailwind 4 behaviour): negative values (`-space-x-2`),
+  `space-*-px` and `space-*-reverse`. Do not combine those with the classes below on
+  the same element.
+*/
+@utility space-y-* {
+  & > * {
+    --tw-space-y-reverse: off;
+  }
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-top: calc(var(--spacing) * --value(number));
+    margin-top: --value([length]);
+    margin-bottom: 0;
+  }
+}
+@utility space-x-* {
+  & > * {
+    --tw-space-x-reverse: off;
+  }
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-left: calc(var(--spacing) * --value(number));
+    margin-left: --value([length]);
+    margin-right: 0;
+  }
+}
+
+/*
+  Background elements animated by animejs. animejs writes an inline `transform`, which
+  under Tailwind 3 replaced the `transform`-based translate/rotate utilities on the same
+  element. Tailwind 4 emits the separate `translate` / `rotate` properties, which would
+  stack on top of the animation (and on top of PrimeFlex's `rotate-45`). Switch them off
+  here so these elements sit where they always did.
+*/
+.main-crane,
+.crane-hook,
+.construction-element {
+  translate: none;
+  rotate: none;
+}
 
 /* Custom CSS Variables for Light Blue Construction Theme */
 :root {

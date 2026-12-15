@@ -82,7 +82,7 @@ export function ProjectCard({
                 }`}
                 onLoad={() => setLoaded(true)}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-blue-900/90 via-blue-900/20 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t/srgb from-blue-900/90 via-blue-900/20 to-transparent" />
               <div className="absolute bottom-0 left-0 w-full p-4">
                 <h3 className="text-white font-bold text-xl mb-2">{projectName}</h3>
                 <p className="text-white/90 text-sm line-clamp-2 mb-2">{details}</p>
@@ -98,7 +98,7 @@ export function ProjectCard({
 
           {/* Back - Details with glossy button */}
           <Card
-            className="absolute w-full h-full backface-hidden bg-gradient-to-br from-blue-900 to-blue-800 text-white flex flex-col justify-between p-4 shadow-lg"
+            className="absolute w-full h-full backface-hidden bg-linear-to-br/srgb from-blue-900 to-blue-800 text-white flex flex-col justify-between p-4 shadow-lg"
             style={{ transform: 'rotateY(180deg)' }}
           >
             <div className="flex-1">

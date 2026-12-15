@@ -86,10 +86,10 @@ const ConstructionBackground = () => {
   return (
     <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
       {/* Light gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-blue-100" />
+      <div className="absolute inset-0 bg-linear-to-br/srgb from-blue-50 via-white to-blue-100" />
 
       {/* Subtle pattern overlay */}
-      <div className="absolute inset-0 opacity-5 bg-[radial-gradient(circle_at_1px_1px,rgba(30,64,175,0.15)_1px,transparent_0)] bg-[length:20px_20px]" />
+      <div className="absolute inset-0 opacity-5 bg-[radial-gradient(circle_at_1px_1px,rgba(30,64,175,0.15)_1px,transparent_0)] bg-size-[20px_20px]" />
 
       {/* Main crane animation above title area */}
       <div className="main-crane absolute top-20 left-1/2 transform -translate-x-1/2">
@@ -111,23 +111,23 @@ const ConstructionBackground = () => {
       <div className="gear absolute bottom-20 left-1/4 w-12 h-12 bg-blue-300 opacity-25 rounded-full shadow-lg" />
 
       {/* Floating bolts */}
-      <div className="bolt absolute bottom-20 left-16 w-2 h-2 bg-blue-400 rounded-full opacity-40 shadow-sm" />
-      <div className="bolt absolute bottom-36 right-12 w-2 h-2 bg-blue-400 rounded-full opacity-30 shadow-sm" />
-      <div className="bolt absolute top-1/3 left-1/3 w-1.5 h-1.5 bg-blue-300 rounded-full opacity-35 shadow-sm" />
+      <div className="bolt absolute bottom-20 left-16 w-2 h-2 bg-blue-400 rounded-full opacity-40 shadow-xs" />
+      <div className="bolt absolute bottom-36 right-12 w-2 h-2 bg-blue-400 rounded-full opacity-30 shadow-xs" />
+      <div className="bolt absolute top-1/3 left-1/3 w-1.5 h-1.5 bg-blue-300 rounded-full opacity-35 shadow-xs" />
 
       {/* Bobbing crane lines */}
-      <div className="crane-line absolute top-0 left-1/4 w-1 h-32 bg-blue-400 opacity-20 shadow-sm" />
-      <div className="crane-line absolute top-0 right-1/3 w-1 h-40 bg-blue-300 opacity-15 shadow-sm" />
-      <div className="crane-line absolute top-0 left-2/3 w-0.5 h-28 bg-blue-500 opacity-25 shadow-sm" />
+      <div className="crane-line absolute top-0 left-1/4 w-1 h-32 bg-blue-400 opacity-20 shadow-xs" />
+      <div className="crane-line absolute top-0 right-1/3 w-1 h-40 bg-blue-300 opacity-15 shadow-xs" />
+      <div className="crane-line absolute top-0 left-2/3 w-0.5 h-28 bg-blue-500 opacity-25 shadow-xs" />
 
       {/* Construction elements */}
-      <div className="construction-element absolute top-1/4 right-1/4 w-3 h-3 bg-blue-400 opacity-30 transform rotate-45 shadow-sm" />
-      <div className="construction-element absolute bottom-1/3 left-1/5 w-2 h-2 bg-blue-300 opacity-40 rounded-full shadow-sm" />
-      <div className="construction-element absolute top-2/3 right-1/5 w-2.5 h-2.5 bg-blue-500 opacity-25 transform rotate-12 shadow-sm" />
+      <div className="construction-element absolute top-1/4 right-1/4 w-3 h-3 bg-blue-400 opacity-30 transform rotate-45 shadow-xs" />
+      <div className="construction-element absolute bottom-1/3 w-2 h-2 bg-blue-300 opacity-40 rounded-full shadow-xs" />
+      <div className="construction-element absolute top-2/3 w-2.5 h-2.5 bg-blue-500 opacity-25 transform rotate-12 shadow-xs" />
 
       {/* Subtle light rays */}
-      <div className="absolute top-0 left-1/4 w-px h-full bg-gradient-to-b from-transparent via-blue-400/10 to-transparent" />
-      <div className="absolute top-0 right-1/3 w-px h-full bg-gradient-to-b from-transparent via-blue-300/8 to-transparent" />
+      <div className="absolute top-0 left-1/4 w-px h-full bg-linear-to-b/srgb from-transparent via-blue-400/10 to-transparent" />
+      <div className="absolute top-0 right-1/3 w-px h-full bg-linear-to-b/srgb from-transparent to-transparent" />
     </div>
   );
 };

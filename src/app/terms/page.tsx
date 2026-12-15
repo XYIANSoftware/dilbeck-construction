@@ -19,8 +19,8 @@ export default function TermsPage() {
             <section>
               <h2 className="text-xl font-semibold text-blue-800 mb-3">1. Agreement to Terms</h2>
               <p className="mb-3">
-                By accessing and using the services of Dilbeck & Sons Construction ("we," "our," or
-                "us"), you agree to be bound by these Terms of Service. These terms apply to all
+                By accessing and using the services of Dilbeck & Sons Construction (&quot;we,&quot; &quot;our,&quot; or
+                &quot;us&quot;), you agree to be bound by these Terms of Service. These terms apply to all
                 construction services provided in Monterey County, California.
               </p>
             </section>
@@ -50,7 +50,7 @@ export default function TermsPage() {
                 regulations:
               </p>
               <ul className="list-disc list-inside space-y-2 ml-4">
-                <li>California Contractor's State License Board (CSLB) requirements</li>
+                <li>California Contractor&apos;s State License Board (CSLB) requirements</li>
                 <li>Monterey County building codes and ordinances</li>
                 <li>Local zoning and planning regulations</li>
                 <li>Environmental protection standards</li>
@@ -122,7 +122,7 @@ export default function TermsPage() {
               <p className="mb-3">We maintain comprehensive insurance coverage:</p>
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li>General liability insurance</li>
-                <li>Worker's compensation insurance</li>
+                <li>Worker&apos;s compensation insurance</li>
                 <li>Property damage coverage</li>
                 <li>Professional liability insurance</li>
                 <li>Compliance with California insurance requirements</li>
@@ -177,7 +177,7 @@ export default function TermsPage() {
                 <li>Maximum liability limited to project contract amount</li>
                 <li>No liability for consequential damages</li>
                 <li>Force majeure events excluded</li>
-                <li>Client's duty to mitigate damages</li>
+                <li>Client&apos;s duty to mitigate damages</li>
               </ul>
             </section>
 
@@ -206,8 +206,8 @@ export default function TermsPage() {
               <h2 className="text-xl font-semibold text-blue-800 mb-3">15. Updates to Terms</h2>
               <p>
                 We may update these Terms of Service from time to time. We will notify you of any
-                material changes by posting the new terms on this page and updating the "Last
-                updated" date.
+                material changes by posting the new terms on this page and updating the &quot;Last
+                updated&quot; date.
               </p>
             </section>
           </div>

@@ -1,175 +1,126 @@
 ![D_logo](https://github.com/user-attachments/assets/9ffd05ba-0e3d-49b9-985d-d647f44897f7)
 
-05ea7d1c16640bf95668c9447eb71a348393a1
-
 # Dilbeck & Sons Construction
 
-A professional, modern website for Dilbeck & Sons Construction built with Next.js, TypeScript, and PrimeReact.
+A marketing website for Dilbeck & Sons Construction, a general contractor in Monterey, CA. Built with Next.js (static export), TypeScript, Tailwind CSS and PrimeReact.
 
-## 🏗️ Features
+![Home page](docs/screenshot-home.png)
 
-- **Modern Design**: Clean, professional construction company website
-- **Responsive Layout**: Mobile-first design that works on all devices
-- **Interactive Elements**: Animated crane hamburger menu with smooth CSS animations
-- **PrimeReact Integration**: Professional UI components with consistent theming
-- **Multi-page Structure**: Home, Gallery, and Contact pages with proper navigation
-- **Gallery Showcase**: Organized project sections with detailed modal views
-- **Contact Integration**: Phone and location links with Google Maps embed
+## Status: prototype, not deployed
 
-## 🛠️ Tech Stack
+This is a prototype. It is not live anywhere:
 
-- **Framework**: Next.js 15.3.5 with App Router
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS with custom animations
-- **UI Components**: PrimeReact with PrimeFlex and PrimeIcons
-- **Animations**: CSS keyframe animations for smooth, reliable performance
-- **Build Tool**: Next.js with optimized production builds
+- The metadata, sitemap and robots file name `https://dilbeck.netlify.app` as the site URL, but no site exists at that address (it returns Netlify's "Not Found"), and this repository is not connected to a Netlify site.
+- Some content is placeholder: the street address and one phone number in `src/constants/companyInfo.ts`, the Google verification code and the Twitter handle in `src/app/layout.tsx`.
+- There is no contact form and no backend. The contact page offers `tel:` and `mailto:` links only.
 
-## 🚀 Getting Started
+`netlify.toml` is ready for a Netlify deploy (build `npm run build`, publish `out/`, Node 26).
 
-### Prerequisites
+## Features
 
-- Node.js 18+
-- npm or yarn
+- Five static pages: Home, Gallery, Contact, Privacy Policy, Terms of Service, plus a real 404 page
+- Mobile-first, responsive layout
+- Crane-hook menu button (CSS keyframe animation) that opens a PrimeReact sidebar menu
+- Animated construction-themed background (animejs)
+- Gallery grouped by project type, with a details dialog per project
+- SEO metadata per page, generated `sitemap.xml`, `robots.txt` and web app manifest
 
-### Installation
+## Tech stack
 
-1. Clone the repository:
+| | |
+|---|---|
+| Framework | Next.js 16.5 (App Router, `output: 'export'`, `trailingSlash: true`) |
+| UI | React 19.3, PrimeReact 10.9.9, PrimeIcons 7.0.0, PrimeFlex 3.3 |
+| Styling | Tailwind CSS 4.3 (`src/styles/globals.css`) |
+| Animation | animejs 5 |
+| Language | TypeScript 6.0 |
+| Tooling | ESLint 10 (flat config), GitHub Actions CI, Dependabot |
+| Runtime | Node.js 26 (`.nvmrc`); `engines` allows 24 or newer |
+
+PrimeReact and PrimeIcons are pinned to 10.9.9 and 7.0.0 on purpose: those are the last MIT-licensed releases.
+
+Tailwind, PrimeReact's theme and PrimeFlex share many class names (`p-4`, `grid`, `text-xl`...) with different values. The comments at the top of `src/styles/globals.css` and in `src/styles/tailwind-v3-compat.css` explain how they are layered; read them before changing global styles.
+
+## Getting started
+
+Requires Node.js 26 (24 or newer works) and npm.
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/XYIANSoftware/dilbeck-construction.git
 cd dilbeck-construction
-```
-
-2. Install dependencies:
-
-```bash
-npm install
-```
-
-3. Run the development server:
-
-```bash
+nvm use        # optional: picks up .nvmrc
+npm ci
 npm run dev
 ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
-## 📁 Project Structure
+## Scripts
 
-```
-src/
-├── app/                    # Next.js App Router pages
-│   ├── contact/           # Contact page
-│   ├── gallery/           # Gallery page
-│   ├── globals.css        # Global styles
-│   ├── layout.tsx         # Root layout
-│   └── page.tsx           # Home page
-├── components/            # React components
-│   ├── common/            # Shared components
-│   │   └── CraneHamburger.tsx  # Animated hamburger menu
-│   ├── gallery/           # Gallery-specific components
-│   │   ├── GalleryContent.tsx
-│   │   └── GalleryProjectDisplay.tsx
-│   ├── home/              # Home page components
-│   │   ├── AboutSection.tsx
-│   │   └── Hero.tsx
-│   └── layout/            # Layout components
-│       └── AppShell.tsx
-├── constants/             # Application constants
-│   ├── companyInfo.ts
-│   ├── gallery.ts
-│   └── navigation.ts
-└── types/                 # TypeScript type definitions
-    └── index.ts
-```
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Static export into `out/` |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | `tsc --noEmit` |
 
-## 🎨 Key Components
+There are no automated tests yet. CI runs lint, typecheck and build on every push and pull request.
 
-### CraneHamburger
-
-- Animated SVG crane hook that swings smoothly
-- CSS keyframe animations for reliable performance
-- Responsive hamburger menu with PrimeReact Sidebar
-- Contact information integration
-
-### GalleryProjectDisplay
-
-- Organized project sections (Residential, Commercial, Renovation)
-- PrimeReact Card components with modal details
-- Responsive grid layout with proper centering
-- Call-to-action buttons for project inquiries
-
-### Hero Section
-
-- Animated background with construction elements
-- Professional company introduction
-- Mobile-first responsive design
-
-## 🎯 Features
-
-### Navigation
-
-- **Animated Crane Menu**: Unique hamburger menu with swinging crane hook animation
-- **Smooth Transitions**: CSS animations for all interactive elements
-- **Responsive Design**: Works perfectly on mobile, tablet, and desktop
-
-### Gallery
-
-- **Project Categories**: Organized by project type
-- **Modal Details**: Comprehensive project information
-- **Professional Cards**: PrimeReact Card components with hover effects
-- **Contact Integration**: Direct links to contact page
-
-### Contact
-
-- **Company Information**: Complete business details
-- **Interactive Elements**: Clickable phone and location links
-- **Google Maps**: Embedded map for easy location finding
-
-## 🚀 Deployment
-
-The project is optimized for production deployment:
+## Building and hosting
 
 ```bash
 npm run build
-npm start
 ```
 
-## 📝 Recent Updates
+writes a fully static site to `out/`: one `index.html` per route (`/`, `/gallery/`, `/contact/`, `/privacy/`, `/terms/`) and `404.html`. Serve that folder with any static host. `npm start` (`next start`) does not apply to a static export.
 
-### Version 1.7.7
+To look at the production build locally:
 
-- **Fixed**: Anime.js import issues by replacing with CSS animations
-- **Improved**: Build stability and reliability
-- **Enhanced**: Crane hook animation with proper CSS keyframes
+```bash
+npx serve out
+```
 
-### Version 1.7.6
+On Netlify, unknown URLs get `404.html` with status 404; there is no catch-all redirect.
 
-- **Fixed**: Animation reliability and performance
-- **Improved**: Visual balance and component sizing
-- **Enhanced**: Code simplicity and maintainability
+## Project structure
 
-## 🤝 Contributing
+```
+src/
+├── app/                      # App Router: routes and metadata
+│   ├── layout.tsx            # Root layout, global CSS imports, site metadata
+│   ├── page.tsx              # Home
+│   ├── gallery/page.tsx
+│   ├── contact/page.tsx
+│   ├── privacy/page.tsx
+│   ├── terms/page.tsx
+│   ├── not-found.tsx         # 404 page
+│   ├── manifest.ts, robots.ts, sitemap.ts
+├── components/
+│   ├── common/               # CraneHamburger, ConstructionBackground, PageTransition, ...
+│   ├── contact/              # ContactInfo
+│   ├── home/                 # Hero, AboutSection, ServicesSection, HomeContent
+│   ├── layout/               # AppShell, Footer, Header
+│   └── projectGallery/       # GalleryContent, GalleryProjectDisplay, ...
+├── constants/                # companyInfo, galleryList, navigation, types
+└── styles/                   # globals.css, tailwind-v3-compat.css
+public/                       # Logo, photos, gallery images, icons
+```
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Run tests and build checks
-5. Submit a pull request
+## Changelog
 
-## 📄 License
+See [CHANGELOG.md](CHANGELOG.md).
+
+## Contributing
+
+1. Create a feature branch
+2. Make your changes
+3. Run `npm run lint`, `npm run typecheck` and `npm run build`
+4. Open a pull request
+
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 📞 Contact
-
-**Dilbeck & Sons Construction**
-
-- Phone: +1 (831) 422-8213
-- Address: [Company Address]
-- Website: [Website URL]
-
 ---
 
-Built with ❤️ using Next.js, TypeScript, and PrimeReact
+Built with Next.js, TypeScript, Tailwind CSS and PrimeReact

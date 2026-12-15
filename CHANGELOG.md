@@ -2,6 +2,37 @@
 
 All notable changes to this project will be documented in this file.
 
+> Note on dates: every entry from 1.0.0 to 2.0.0 below is dated 2024-12-19, but the git
+> history of this repository starts on 2025-07-07. Treat those dates as unreliable; the
+> commit log is the accurate record.
+
+## [Unreleased]
+
+Maintenance pass, December 2026. No change to how the pages look. The package version is still 2.0.0.
+
+### Security
+
+- Next.js 15.3.5 -> 16.5.1 (via 15.5.29); `npm audit` went from 18 advisories (2 critical, 11 high) to 0
+- Production builds no longer load their JS and CSS from `dilbeck.netlify.app`, a Netlify address that is not registered (`assetPrefix` removed)
+
+### Changed
+
+- React 18 -> 19.3, TypeScript 5 -> 6.0, ESLint 9 -> 10 with a native flat config (`next lint` is gone in Next 16)
+- Tailwind CSS 3.4 -> 4.3, with a small compatibility stylesheet that keeps the Tailwind 3 defaults the design relies on
+- animejs 4.0 -> 5.0; PrimeReact pinned to 10.9.9 and PrimeIcons to 7.0.0 (last MIT releases)
+- Node.js 26 pinned in `.nvmrc`, `netlify.toml` and CI (was Node 18 on Netlify)
+- Build-only packages moved to `devDependencies`
+
+### Fixed
+
+- Unknown URLs now get the 404 page with status 404; the Netlify catch-all redirect that answered every URL with the home page is removed
+- The 404 page has its own title
+
+### Added
+
+- GitHub Actions CI (lint, typecheck, build) and Dependabot
+- README rewritten to match the code
+
 ## [2.0.0] - 2024-12-19
 
 ### Major Release - SEO & Metadata Overhaul

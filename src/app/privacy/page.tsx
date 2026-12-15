@@ -18,7 +18,7 @@ export default function PrivacyPage() {
             <section>
               <h2 className="text-xl font-semibold text-blue-800 mb-3">1. Introduction</h2>
               <p className="mb-3">
-                Dilbeck & Sons Construction ("we," "our," or "us") is committed to protecting your
+                Dilbeck & Sons Construction (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting your
                 privacy. This Privacy Policy explains how we collect, use, and safeguard your
                 information when you visit our website or use our construction services in Monterey
                 County, California.
@@ -146,7 +146,7 @@ export default function PrivacyPage() {
               <p>
                 We may update this Privacy Policy from time to time. We will notify you of any
                 material changes by posting the new Privacy Policy on this page and updating the
-                "Last updated" date.
+                &quot;Last updated&quot; date.
               </p>
             </section>
           </div>

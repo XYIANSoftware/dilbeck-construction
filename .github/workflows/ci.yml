@@ -21,7 +21,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      # Lint is added in the PR that replaces `next lint` (it cannot run on main today).
+      - run: npm run lint
       - run: npm run type-check
       - run: npm run build
       - name: Check the static export exists

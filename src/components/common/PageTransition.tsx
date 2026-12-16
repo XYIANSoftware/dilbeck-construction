@@ -1,27 +1,17 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
+/**
+ * Four edge bars that sweep in for 0.3s whenever the route changes, then disappear. The wrapper
+ * is keyed on the pathname so the CSS animation restarts on every navigation; the keyframes end
+ * at opacity 0, so nothing has to be unmounted by an effect.
+ */
 export function PageTransition() {
-  const [isTransitioning, setIsTransitioning] = useState(false);
   const pathname = usePathname();
 
-  useEffect(() => {
-    setIsTransitioning(true);
-
-    // Hide transition after a short delay
-    const timer = setTimeout(() => {
-      setIsTransitioning(false);
-    }, 300);
-
-    return () => clearTimeout(timer);
-  }, [pathname]);
-
-  if (!isTransitioning) return null;
-
   return (
-    <div className="fixed inset-0 z-9999 pointer-events-none">
+    <div key={pathname} className="fixed inset-0 z-9999 pointer-events-none" aria-hidden="true">
       {/* Top overlay */}
       <div
         className="absolute top-0 left-0 w-full h-1 bg-linear-to-r/srgb from-blue-600 via-blue-500 to-blue-600 transform origin-left"
@@ -58,36 +48,60 @@ export function PageTransition() {
         @keyframes slideInFromLeft {
           0% {
             transform: scaleX(0);
+            opacity: 1;
+          }
+          99% {
+            transform: scaleX(1);
+            opacity: 1;
           }
           100% {
             transform: scaleX(1);
+            opacity: 0;
           }
         }
 
         @keyframes slideInFromRight {
           0% {
             transform: scaleX(0);
+            opacity: 1;
+          }
+          99% {
+            transform: scaleX(1);
+            opacity: 1;
           }
           100% {
             transform: scaleX(1);
+            opacity: 0;
           }
         }
 
         @keyframes slideInFromTop {
           0% {
             transform: scaleY(0);
+            opacity: 1;
+          }
+          99% {
+            transform: scaleY(1);
+            opacity: 1;
           }
           100% {
             transform: scaleY(1);
+            opacity: 0;
           }
         }
 
         @keyframes slideInFromBottom {
           0% {
             transform: scaleY(0);
+            opacity: 1;
+          }
+          99% {
+            transform: scaleY(1);
+            opacity: 1;
           }
           100% {
             transform: scaleY(1);
+            opacity: 0;
           }
         }
       `}</style>

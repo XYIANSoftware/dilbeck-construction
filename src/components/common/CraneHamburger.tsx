@@ -112,7 +112,7 @@ const CraneHamburger = () => {
           {/* Main Navigation Section */}
           <div className="flex-1 p-6">
             <nav className="flex flex-col gap-3">
-              {navigationItems.map((item, idx) => {
+              {navigationItems.map(item => {
                 const isActive = isActivePage(item.href);
                 return (
                   <Button

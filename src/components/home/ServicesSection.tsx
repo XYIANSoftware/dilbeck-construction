@@ -1,11 +1,13 @@
 'use client';
 
 import { Button } from 'primereact/button';
+import { useRouter } from 'next/navigation';
 
 /**
  * Services section component with construction services and CTA buttons
  */
 export function ServicesSection() {
+  const router = useRouter();
   return (
     <section className="w-full flex flex-col gap-6 py-8 px-4 glass-effect rounded-lg shadow-lg mt-6 text-center">
       <h2 className="text-2xl font-semibold text-blue-900 mb-4">Our Services</h2>
@@ -53,13 +55,13 @@ export function ServicesSection() {
           label="View Our Projects"
           icon="pi pi-images"
           className="btn-primary text-lg px-8 py-3"
-          onClick={() => (window.location.href = '/gallery')}
+          onClick={() => router.push('/gallery')}
         />
         <Button
           label="Contact Us"
           icon="pi pi-phone"
           className="btn-secondary text-lg px-8 py-3"
-          onClick={() => (window.location.href = '/contact')}
+          onClick={() => router.push('/contact')}
         />
       </div>
     </section>

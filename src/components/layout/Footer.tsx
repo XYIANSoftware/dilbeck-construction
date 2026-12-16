@@ -1,16 +1,20 @@
+'use client';
+
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { companyInfo } from '@/constants/companyInfo';
 
 /**
  * Footer component with company information and links
  */
 export function Footer() {
+  const router = useRouter();
   const handlePhoneClick = () => {
     window.open('tel:+18314228213');
   };
 
   const handleLocationClick = () => {
-    window.location.href = '/contact';
+    router.push('/contact');
   };
 
   return (
